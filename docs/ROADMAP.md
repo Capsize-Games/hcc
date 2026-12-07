@@ -3,26 +3,30 @@
 Living plan for the hcc terminal interface. headlesscode owns all
 agent behavior; this repo owns presentation and interface config only.
 
-## v0.1 — REPL wrapper (done)
+## v0.1: REPL wrapper (done)
 
 `hcc` opens headlesscode's terminal chat with hcc branding. Args pass
-through; `--help`/`--version` are hcc's own. Gated by `just ci`.
+through; `--help` and `--version` are handled directly by `hcc`. Gated
+by `just ci` and GitHub Actions ([.github/workflows/ci.yml](../.github/workflows/ci.yml)).
 
-## Next — REPL hardening
+## Next: REPL hardening
 
-- Pick up headlesscode's force-quit fix (second Ctrl-C exits a hung
-  turn) once it merges; the `file:` dependency tracks the checkout.
-- Keyboard audit: done — see docs/KEYBOARD.md (13 states, 3
+- Force-quit fix: done in headlesscode (second Ctrl-C exits a hung turn
+  with code 130, pinned by `test/keyboard.test.ts`), and `bin/hcc.mjs`
+  forwards `SIGINT`/`SIGTERM` and fast-paths `--help`/`--version`
+  without booting `tsx`.
+- Keyboard audit: done (see [KEYBOARD.md](KEYBOARD.md), 13 states and 3
   cross-repo follow-ups H1-H3 filed there for headlesscode).
 - `/help` parity review against headlesscode chat commands.
 
-## Phase 2 — full TUI
+## Phase 2: Full TUI
 
-Evaluate Ink vs OpenTUI for a full-screen interface: streaming panes,
-diff view, approval prompts, session picker. hcc grows a view layer;
-the headlesscode turn runner stays the driver.
+Framework evaluation is complete in [TUI-EVAL.md](TUI-EVAL.md), which
+recommends Ink. Build the full-screen Ink view layer (streaming panes,
+diff view, approval prompts, session picker) while keeping the
+headlesscode turn runner as the driver.
 
-## Phase 3 — fleet attach
+## Phase 3: Fleet attach
 
 Optional mode that submits to and monitors fleet/RSI workers instead
 of (or alongside) the local loop. Needs a queue/identity UX that does
@@ -30,12 +34,13 @@ not exist yet; do not start before Phase 2 lands.
 
 ## Distribution
 
-- npm publish readiness: confirm the `hcc` name, provenance, tarball
-  contents (must not leak the `file:` dev dependency).
-- Install story: global install vs curl-to-bin; PATH conventions.
-- Versioning contract against headlesscode releases.
+Design decisions are documented in [DISTRIBUTION.md](DISTRIBUTION.md):
+publish as `@capsizellc/hcc` (keeping the `hcc` binary), replace the
+`file:../headlesscode` dependency with a published semver range, support
+global npm install and `npx`, and version independently on `0.x`.
+Remaining work is executing the publish checklist in
+[DISTRIBUTION.md](DISTRIBUTION.md).
 
 ## Open decisions
 
 - Single-binary packaging (pkg/caxa/deno) vs node+tsx runtime.
-- CI for this repo (mirror headlesscode's typecheck-test gates).

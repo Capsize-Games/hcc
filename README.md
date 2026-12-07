@@ -2,7 +2,7 @@
 
 Interactive terminal interface for the
 [headlesscode](https://github.com/Capsize-Games/headlesscode)
-coding-agent harness — the `muse`-style front door to the local agent loop.
+coding-agent harness: a `muse`-style front door to the local agent loop.
 
 ## Install
 
@@ -11,7 +11,7 @@ npm install
 npm link   # puts `hcc` on PATH for development
 ```
 
-Requires the headlesscode checkout at `../headlesscode`.
+Requires Node `>=22` and the headlesscode checkout at `../headlesscode`.
 
 ## Usage
 
@@ -21,6 +21,7 @@ npx @capsizellc/hcc          # try without installing (once published)
 hcc --workspace <path>       # chat scoped to a workspace
 hcc --resume <id>            # resume a session
 hcc --model <model>          # model override
+hcc --mode <mode>            # mode override
 hcc --help | --version
 ```
 
@@ -33,4 +34,4 @@ just setup    # install dependencies
 just ci       # lint + typecheck + test
 ```
 
-MIT — © 2026 Capsize LLC. See LICENSE.
+MIT license, © 2026 Capsize LLC. See [LICENSE](LICENSE).
